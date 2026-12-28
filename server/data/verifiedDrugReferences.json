@@ -1,0 +1,573 @@
+[
+  {
+    "id": "acetaminophen",
+    "canonicalName": "Paracetamol / Acetaminophen",
+    "aliases": ["paracetamol", "acetaminophen", "dolo", "calpol", "crocin", "tylenol", "pacimol"],
+    "medicineUsage": "Generally used to reduce fever and relieve mild-to-moderate pain such as headache, muscle ache, toothache, or sore throat.",
+    "foodRelationGuidance": "May be taken with or without food. Taking with food or a glass of water may help if mild stomach sensitivity occurs.",
+    "recommendedFoods": [
+      "Drink adequate water or fluids while recovering from fever unless your doctor advises fluid restriction."
+    ],
+    "avoidFoodsDrinksSupplements": [
+      "Avoid alcohol strictly while taking paracetamol/acetaminophen, as combining them raises the risk of liver injury.",
+      "Avoid taking multiple cold, flu, or pain products containing paracetamol at the same time to prevent accidental overdose."
+    ],
+    "commonSideEffects": [
+      "Nausea",
+      "Mild stomach upset",
+      "Loss of appetite (rare)"
+    ],
+    "seriousWarningsAndEmergencySigns": [
+      "Severe liver injury with excessive doses: seek immediate medical care for yellowing skin or eyes (jaundice), dark urine, right-upper abdominal pain, or severe nausea/vomiting.",
+      "Stop and seek emergency help for swelling of face/lips/throat, severe skin rash, blistering, or difficulty breathing."
+    ],
+    "precautions": [
+      "Do not exceed your prescribed single or 24-hour total dose limit.",
+      "Professional medical guidance is required if you have liver disease, chronic alcohol use, severe kidney impairment, low body weight, or take warfarin."
+    ],
+    "requiresClinicalAdviceFor": ["Liver function", "Kidney function", "Other paracetamol-containing medicines", "Blood thinners such as warfarin"],
+    "quickSummary": "This medicine is generally used to lower fever and ease mild-to-moderate pain. Never exceed your prescribed dose or combine it with alcohol or other paracetamol-containing products due to serious liver risk.",
+    "sources": [
+      {
+        "sourceName": "MedlinePlus (NIH NLM)",
+        "title": "Acetaminophen — Drug Information",
+        "url": "https://medlineplus.gov/druginfo/meds/a681004.html"
+      },
+      {
+        "sourceName": "DailyMed (NIH NLM)",
+        "title": "Acetaminophen Official Drug Label",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=05618d62-ebec-4d30-989d-999891977e0e"
+      }
+    ]
+  },
+  {
+    "id": "amoxicillin",
+    "canonicalName": "Amoxicillin",
+    "aliases": ["amoxicillin", "amoxycillin", "augmentin", "mox", "amoxiclav", "clavulanate", "clavam"],
+    "medicineUsage": "A penicillin-class antibiotic generally used to treat bacterial infections (such as ear, throat, sinus, chest, skin, or urinary infections). It does not treat viral colds or flu.",
+    "foodRelationGuidance": "May be taken with or without food; taking it at the start of a meal or after food can reduce stomach upset.",
+    "recommendedFoods": [
+      "Plain easily digested meals and adequate hydration help settle mild stomach upset."
+    ],
+    "avoidFoodsDrinksSupplements": [
+      "Use caution with live bacterial vaccines or ask your pharmacist about timing with probiotics if diarrhea occurs.",
+      "Can interact with methotrexate, allopurinol, probenecid, blood thinners (warfarin), or reduce oral contraceptive reliability."
+    ],
+    "commonSideEffects": [
+      "Mild diarrhea",
+      "Nausea or vomiting",
+      "Mild stomach discomfort"
+    ],
+    "seriousWarningsAndEmergencySigns": [
+      "Severe allergic reaction (anaphylaxis): seek emergency care for hives, itching, wheezing, chest tightness, or facial/throat swelling.",
+      "Seek urgent medical care for severe watery or bloody diarrhea, fever, or widespread blistering rash."
+    ],
+    "precautions": [
+      "Complete the full prescribed duration unless your prescribing doctor instructs otherwise.",
+      "Inform your doctor or pharmacist immediately if you have any history of penicillin or cephalosporin allergy."
+    ],
+    "requiresClinicalAdviceFor": ["Penicillin or beta-lactam allergies", "Kidney function", "Pregnancy or breastfeeding", "Concurrent warfarin or methotrexate"],
+    "quickSummary": "Amoxicillin is an antibiotic used against bacterial infections and may be taken with food to calm the stomach. Watch closely for allergic signs like rash or breathing trouble and inform your doctor about kidney conditions or penicillin allergies.",
+    "sources": [
+      {
+        "sourceName": "MedlinePlus (NIH NLM)",
+        "title": "Amoxicillin — Drug Information",
+        "url": "https://medlineplus.gov/druginfo/meds/a685001.html"
+      },
+      {
+        "sourceName": "DailyMed (NIH NLM)",
+        "title": "Amoxicillin Official Drug Label",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f0a6d21d-203f-4fde-b010-a2730b86b491"
+      }
+    ]
+  },
+  {
+    "id": "metformin",
+    "canonicalName": "Metformin",
+    "aliases": ["metformin", "glycomet", "glucophage", "obimet"],
+    "medicineUsage": "Generally prescribed to help lower blood sugar levels by improving insulin sensitivity and reducing excess glucose production in the liver.",
+    "foodRelationGuidance": "Typically taken with meals (or immediately after food) to help minimize nausea, cramping, or diarrhea.",
+    "recommendedFoods": [
+      "Take alongside balanced regular meals containing fiber and protein as guided by your care team to reduce GI side effects."
+    ],
+    "avoidFoodsDrinksSupplements": [
+      "Avoid excessive or binge alcohol consumption, which increases the danger of lactic acidosis and low blood sugar.",
+      "Ask your doctor before taking high-dose herbal/chromium supplements that alter glucose."
+    ],
+    "commonSideEffects": [
+      "Nausea",
+      "Diarrhea or loose stools",
+      "Stomach bloating or gas",
+      "Metallic taste"
+    ],
+    "seriousWarningsAndEmergencySigns": [
+      "Lactic acidosis (rare but serious): seek emergency care for unusual deep/fast breathing, severe fatigue, muscle pain, dizziness, coldness, or severe stomach pain.",
+      "Watch for low blood sugar symptoms (shaking, sweating, confusion) if combined with other glucose-lowering medicines."
+    ],
+    "precautions": [
+      "Periodic kidney function and vitamin B12 checks are important under medical supervision.",
+      "Inform your healthcare team before CT scans/contrast dye procedures or surgery."
+    ],
+    "requiresClinicalAdviceFor": ["Kidney disease (eGFR)", "Liver disease", "Iodinated contrast imaging procedures", "Heavy alcohol use"],
+    "quickSummary": "Metformin helps control elevated blood glucose and is usually taken with meals to ease stomach upset. Avoid heavy alcohol and seek urgent care for sudden unexplained muscle pain, weakness, or breathing changes.",
+    "sources": [
+      {
+        "sourceName": "MedlinePlus (NIH NLM)",
+        "title": "Metformin — Drug Information",
+        "url": "https://medlineplus.gov/druginfo/meds/a696005.html"
+      },
+      {
+        "sourceName": "DailyMed (NIH NLM)",
+        "title": "Metformin Official Drug Label",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0f251f2c-97f3-4048-84f2-81fea03685aa"
+      }
+    ]
+  },
+  {
+    "id": "pantoprazole",
+    "canonicalName": "Pantoprazole",
+    "aliases": ["pantoprazole", "pan 40", "pan-40", "pantocid", "pantodac", "protonix"],
+    "medicineUsage": "A proton pump inhibitor (PPI) generally used to reduce stomach acid and protect or heal the esophagus and stomach lining.",
+    "foodRelationGuidance": "Oral tablets are typically recommended 30 to 60 minutes BEFORE a meal (commonly before breakfast). Swallow delayed-release tablets whole; do not crush or chew.",
+    "recommendedFoods": [],
+    "avoidFoodsDrinksSupplements": [
+      "Limit acidic foods, spicy meals, excess caffeine, and alcohol if using for acid reflux symptoms.",
+      "May reduce absorption of iron, magnesium, vitamin B12, ketoconazole, or interact with methotrexate and warfarin."
+    ],
+    "commonSideEffects": [
+      "Headache",
+      "Mild diarrhea",
+      "Gas or mild abdominal pain"
+    ],
+    "seriousWarningsAndEmergencySigns": [
+      "Seek urgent medical attention for severe persistent diarrhea, blood in stool or black tarry stools, difficulty swallowing, or severe kidney/allergic symptoms."
+    ],
+    "precautions": [
+      "Extended unsupervised use over many months may lower magnesium or vitamin B12 levels or increase bone fracture risk.",
+      "Consult your physician if acid symptoms persist or worsen."
+    ],
+    "requiresClinicalAdviceFor": ["Long-term treatment duration", "Liver disease", "Pregnancy or breastfeeding", "Concurrent warfarin, methotrexate, or iron supplements"],
+    "quickSummary": "Pantoprazole lowers excess stomach acid and delayed-release tablets are typically taken whole before food. Seek prompt medical evaluation for black stools, persistent severe diarrhea, or unexplained muscle spasms.",
+    "sources": [
+      {
+        "sourceName": "MedlinePlus (NIH NLM)",
+        "title": "Pantoprazole — Drug Information",
+        "url": "https://medlineplus.gov/druginfo/meds/a601246.html"
+      },
+      {
+        "sourceName": "DailyMed (NIH NLM)",
+        "title": "Pantoprazole Official Drug Label",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=03dea010-4bae-43ab-893e-9bbddb58062d"
+      }
+    ]
+  },
+  {
+    "id": "atorvastatin",
+    "canonicalName": "Atorvastatin",
+    "aliases": ["atorvastatin", "atorva", "lipitor", "storvas", "tonact"],
+    "medicineUsage": "A statin medication generally used to lower LDL ('bad') cholesterol and triglycerides while helping reduce cardiovascular risks.",
+    "foodRelationGuidance": "May be taken with or without food at the same consistent time each day as instructed.",
+    "recommendedFoods": [
+      "Heart-balanced dietary habits (vegetables, whole grains, lean protein, lower saturated fat) support treatment when paired with physician advice."
+    ],
+    "avoidFoodsDrinksSupplements": [
+      "Avoid large quantities of grapefruit or grapefruit juice, which can raise blood levels of atorvastatin and increase side-effect risk.",
+      "Avoid heavy alcohol intake and check before taking red yeast rice supplements, niacin, or interacting antibiotics/antifungals (e.g., clarithromycin, itraconazole)."
+    ],
+    "commonSideEffects": [
+      "Mild muscle or joint aches",
+      "Mild digestive upset or diarrhea",
+      "Nasal/throat irritation"
+    ],
+    "seriousWarningsAndEmergencySigns": [
+      "Seek prompt medical care for unexplained severe muscle pain, tenderness, weakness, fever, or dark brown/cola-colored urine (possible muscle breakdown).",
+      "Seek care for yellowing eyes/skin or severe upper-right abdominal pain."
+    ],
+    "precautions": [
+      "Not recommended during pregnancy or breastfeeding; discuss contraception/planning with your physician.",
+      "Tell your clinician if you have liver disease, kidney impairment, or thyroid disorders."
+    ],
+    "requiresClinicalAdviceFor": ["Pregnancy or breastfeeding", "Liver function", "Muscle symptoms", "Concurrent antibiotics, antifungals, or red yeast rice"],
+    "quickSummary": "Atorvastatin helps lower blood cholesterol and cardiovascular risk and can be taken with or without food. Avoid large amounts of grapefruit juice or heavy alcohol, and report unusual muscle pain or dark urine immediately.",
+    "sources": [
+      {
+        "sourceName": "MedlinePlus (NIH NLM)",
+        "title": "Atorvastatin — Drug Information",
+        "url": "https://medlineplus.gov/druginfo/meds/a600045.html"
+      },
+      {
+        "sourceName": "DailyMed (NIH NLM)",
+        "title": "Atorvastatin Official Drug Label",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4ff0d618-cde4-49ae-8bcb-98dafc3ecdba"
+      }
+    ]
+  },
+  {
+    "id": "azithromycin",
+    "canonicalName": "Azithromycin",
+    "aliases": ["azithromycin", "azithral", "azee", "zithromax", "azax"],
+    "medicineUsage": "A macrolide antibiotic generally used to treat specific bacterial respiratory, ear, throat, or skin infections.",
+    "foodRelationGuidance": "Most tablets and oral suspensions may be taken with or without food; taking with food can lessen stomach cramping.",
+    "recommendedFoods": [
+      "Maintain good hydration and simple meals if nausea occurs."
+    ],
+    "avoidFoodsDrinksSupplements": [
+      "Avoid taking aluminum- or magnesium-containing antacids at the exact same time as azithromycin; separate them according to pharmacist advice.",
+      "Use caution with medicines affecting heart rhythm (QT-prolonging drugs) or warfarin."
+    ],
+    "commonSideEffects": [
+      "Nausea",
+      "Mild diarrhea or loose stools",
+      "Abdominal cramping",
+      "Headache"
+    ],
+    "seriousWarningsAndEmergencySigns": [
+      "Seek emergency care for fast, pounding, or irregular heartbeat, severe dizziness, or fainting.",
+      "Seek immediate medical attention for severe watery/bloody diarrhea, jaundice, or severe allergic swelling/rash."
+    ],
+    "precautions": [
+      "Disclose any history of heart rhythm problems (QT prolongation), low potassium/magnesium, myasthenia gravis, or liver disease.",
+      "Take the full prescribed course."
+    ],
+    "requiresClinicalAdviceFor": ["Heart rhythm history", "Liver or kidney disease", "Antacids containing aluminum/magnesium", "Concurrent blood thinners"],
+    "quickSummary": "Azithromycin treats bacterial infections and may be taken with or without food. Avoid timing it alongside magnesium/aluminum antacids and seek emergency care for irregular heartbeat, severe dizziness, or allergic reactions.",
+    "sources": [
+      {
+        "sourceName": "MedlinePlus (NIH NLM)",
+        "title": "Azithromycin — Drug Information",
+        "url": "https://medlineplus.gov/druginfo/meds/a697037.html"
+      },
+      {
+        "sourceName": "DailyMed (NIH NLM)",
+        "title": "Azithromycin Official Drug Label",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1d517b0b-6f97-0c95-e063-6294a90a3100"
+      }
+    ]
+  },
+  {
+    "id": "cetirizine",
+    "canonicalName": "Cetirizine",
+    "aliases": ["cetirizine", "zyrtec", "cetzine", "okacet", "alerid", "levocetirizine"],
+    "medicineUsage": "An antihistamine generally used to relieve allergy symptoms such as sneezing, runny nose, itchy eyes, and skin hives.",
+    "foodRelationGuidance": "May be taken with or without food; food does not reduce overall absorption.",
+    "recommendedFoods": [],
+    "avoidFoodsDrinksSupplements": [
+      "Avoid alcohol, sedatives, sleeping pills, or strong muscle relaxants, as they can worsen drowsiness and impaired alertness."
+    ],
+    "commonSideEffects": [
+      "Drowsiness or fatigue",
+      "Dry mouth",
+      "Mild dizziness or headache"
+    ],
+    "seriousWarningsAndEmergencySigns": [
+      "Seek emergency medical help for sudden difficulty breathing, severe throat/tongue swelling, or inability to pass urine."
+    ],
+    "precautions": [
+      "Avoid driving or operating machinery until you know how drowsy this medicine makes you.",
+      "Consult your physician or pharmacist if you have kidney impairment."
+    ],
+    "requiresClinicalAdviceFor": ["Kidney function", "Concurrent sedatives or alcohol", "Pregnancy or breastfeeding"],
+    "quickSummary": "Cetirizine relieves allergy symptoms like sneezing or hives and can be taken with or without food. Because it may cause drowsiness, avoid alcohol and use caution before driving until you see how you respond.",
+    "sources": [
+      {
+        "sourceName": "MedlinePlus (NIH NLM)",
+        "title": "Cetirizine — Drug Information",
+        "url": "https://medlineplus.gov/druginfo/meds/a623043.html"
+      },
+      {
+        "sourceName": "DailyMed (NIH NLM)",
+        "title": "Cetirizine Official Drug Label",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0827643a-29b8-487a-a158-28976d672d4d"
+      }
+    ]
+  },
+  {
+    "id": "telmisartan",
+    "canonicalName": "Telmisartan",
+    "aliases": ["telmisartan", "telma", "micardis", "telmikind", "telsartan"],
+    "medicineUsage": "An angiotensin II receptor blocker (ARB) generally used to relax blood vessels, help control blood pressure, and support cardiovascular protection.",
+    "foodRelationGuidance": "May be taken with or without food at the same time daily as directed.",
+    "recommendedFoods": [
+      "Follow any sodium-conscious eating plan recommended by your physician."
+    ],
+    "avoidFoodsDrinksSupplements": [
+      "Do NOT use potassium supplements or potassium-containing salt substitutes unless explicitly approved by your doctor, due to high potassium risk.",
+      "Use NSAIDs (like ibuprofen), lithium, or excessive alcohol only after checking with your doctor or pharmacist."
+    ],
+    "commonSideEffects": [
+      "Lightheadedness or dizziness (especially when standing up quickly)",
+      "Mild fatigue",
+      "Back or sinus discomfort"
+    ],
+    "seriousWarningsAndEmergencySigns": [
+      "DO NOT USE DURING PREGNANCY: can cause serious fetal harm. Stop and contact a doctor urgently if pregnancy occurs.",
+      "Seek emergency care for facial/lip/tongue swelling, fainting, chest pain, very slow/irregular heartbeat (high potassium), or marked reduction in urine."
+    ],
+    "precautions": [
+      "Rise slowly from sitting or lying positions to reduce dizziness.",
+      "Requires monitoring of blood pressure, kidney function, and serum potassium."
+    ],
+    "requiresClinicalAdviceFor": ["Pregnancy warning", "Kidney or liver function", "Potassium supplements/salt substitutes", "NSAID painkillers"],
+    "quickSummary": "Telmisartan helps relax blood vessels to control blood pressure and may be taken with or without food. It must never be used during pregnancy; avoid potassium salt substitutes and report dizziness, fainting, or swelling immediately.",
+    "sources": [
+      {
+        "sourceName": "MedlinePlus (NIH NLM)",
+        "title": "Telmisartan — Drug Information",
+        "url": "https://medlineplus.gov/druginfo/meds/a601249.html"
+      },
+      {
+        "sourceName": "DailyMed (NIH NLM)",
+        "title": "Telmisartan Official Drug Label",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=623837fa-c63b-a492-e063-6394a90a0723"
+      }
+    ]
+  },
+  {
+    "id": "omeprazole",
+    "canonicalName": "Omeprazole",
+    "aliases": ["omeprazole", "omez", "prilosec", "omesec"],
+    "medicineUsage": "A proton pump inhibitor generally used to reduce excess stomach acid and help heal acid-related irritation or ulcers.",
+    "foodRelationGuidance": "Typically taken on an empty stomach 30 to 60 minutes BEFORE a meal (often breakfast). Swallow delayed-release capsules whole.",
+    "recommendedFoods": [],
+    "avoidFoodsDrinksSupplements": [
+      "Limit caffeine, alcohol, and trigger acidic foods if treating reflux.",
+      "May interact with clopidogrel, St. John's wort, iron supplements, or reduce magnesium/vitamin B12 on prolonged therapy."
+    ],
+    "commonSideEffects": ["Headache", "Nausea", "Mild constipation or diarrhea", "Stomach gas"],
+    "seriousWarningsAndEmergencySigns": [
+      "Seek urgent medical care for severe persistent diarrhea, dark tarry stools, severe abdominal pain, or sudden skin/kidney reactions."
+    ],
+    "precautions": [
+      "Inform your doctor if you take blood thinners (clopidogrel, warfarin) or need continuous treatment beyond 14 days without supervision."
+    ],
+    "requiresClinicalAdviceFor": ["Concurrent clopidogrel", "Liver function", "Long-term use", "Vitamin B12 or magnesium levels"],
+    "quickSummary": "Omeprazole lowers stomach acid production and capsules are typically swallowed whole before breakfast. Inform your clinician if you take clopidogrel or experience persistent diarrhea, black stools, or worsening pain.",
+    "sources": [
+      {
+        "sourceName": "MedlinePlus (NIH NLM)",
+        "title": "Omeprazole — Drug Information",
+        "url": "https://medlineplus.gov/druginfo/meds/a693050.html"
+      },
+      {
+        "sourceName": "DailyMed (NIH NLM)",
+        "title": "Omeprazole Official Drug Label",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0fb314cb-6291-422c-98ff-24d8449992f6"
+      }
+    ]
+  },
+  {
+    "id": "ibuprofen",
+    "canonicalName": "Ibuprofen",
+    "aliases": ["ibuprofen", "brufen", "advil", "motrin", "combiflam"],
+    "medicineUsage": "A nonsteroidal anti-inflammatory drug (NSAID) generally used to relieve pain, inflammation, swelling, and fever.",
+    "foodRelationGuidance": "Typically recommended WITH food, milk, or immediately after a meal to help protect the stomach lining.",
+    "recommendedFoods": [
+      "Take alongside a light meal or snack and full glass of water unless instructed otherwise."
+    ],
+    "avoidFoodsDrinksSupplements": [
+      "Avoid alcohol and other NSAIDs (like aspirin, diclofenac, naproxen) simultaneously, which increases stomach bleeding and kidney risk.",
+      "Use extreme caution with blood thinners (warfarin, apixaban), corticosteroids, or blood pressure drugs."
+    ],
+    "commonSideEffects": ["Heartburn", "Mild nausea", "Stomach discomfort", "Mild dizziness"],
+    "seriousWarningsAndEmergencySigns": [
+      "Seek emergency care for black tarry stools, vomiting blood or coffee-ground material, chest pain, shortness of breath, sudden facial/limb swelling, or very low urine output.",
+      "Seek urgent help for blistering skin rash or sudden allergic breathing trouble."
+    ],
+    "precautions": [
+      "Avoid in late pregnancy, active stomach ulcers, severe heart failure, or advanced kidney disease unless explicitly directed.",
+      "Use the lowest effective dose for the shortest medically advised duration."
+    ],
+    "requiresClinicalAdviceFor": ["Kidney function", "Stomach ulcer history", "Pregnancy (especially third trimester)", "Heart/blood pressure conditions and blood thinners"],
+    "quickSummary": "Ibuprofen reduces pain, swelling, and fever and is usually taken with food to protect the stomach. Avoid alcohol or combining multiple NSAIDs, and seek urgent help for black stools, chest pain, or stomach bleeding.",
+    "sources": [
+      {
+        "sourceName": "MedlinePlus (NIH NLM)",
+        "title": "Ibuprofen — Drug Information",
+        "url": "https://medlineplus.gov/druginfo/meds/a682159.html"
+      },
+      {
+        "sourceName": "DailyMed (NIH NLM)",
+        "title": "Ibuprofen Official Drug Label",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=06710aef-2631-4925-8e9e-33bae84b5912"
+      }
+    ]
+  },
+  {
+    "id": "ciprofloxacin",
+    "canonicalName": "Ciprofloxacin",
+    "aliases": ["ciprofloxacin", "ciplox", "cipro", "cifran"],
+    "medicineUsage": "A fluoroquinolone antibiotic generally prescribed for specific bacterial infections when alternative antibiotics are unsuitable.",
+    "foodRelationGuidance": "May be taken with or without food, EXCEPT do NOT take it with dairy products alone or calcium-fortified juices; drink plenty of plain water.",
+    "recommendedFoods": [
+      "Drink plenty of plain water throughout treatment to stay well hydrated."
+    ],
+    "avoidFoodsDrinksSupplements": [
+      "Avoid taking within 2 hours before or 6 hours after milk, yogurt, calcium-fortified juice, antacids, iron, zinc, or multivitamins (they block absorption).",
+      "Limit caffeine (coffee/energy drinks), as ciprofloxacin can increase caffeine jitteriness or heart palpitations."
+    ],
+    "commonSideEffects": ["Nausea", "Mild diarrhea", "Dizziness", "Increased sensitivity to sunlight"],
+    "seriousWarningsAndEmergencySigns": [
+      "STOP resting stress and seek urgent medical care for sudden pain, swelling, or inflammation in any tendon (especially Achilles heel), numbness/tingling in hands/feet, or confusion.",
+      "Seek emergency care for severe watery/bloody diarrhea or irregular heartbeat."
+    ],
+    "precautions": [
+      "Protect skin from strong sunlight and UV rays.",
+      "Inform your clinician about kidney problems, tendon issues, myasthenia gravis, diabetes medicines, or blood thinners."
+    ],
+    "requiresClinicalAdviceFor": ["Tendon pain history", "Kidney function", "Dairy/calcium/mineral supplement timing", "Concurrent warfarin or theophylline"],
+    "quickSummary": "Ciprofloxacin treats specific bacterial infections and must be separated from milk, yogurt, calcium, iron, or antacids so it absorbs properly. Stay hydrated and seek urgent medical advice if any tendon pain, tingling, or severe dizziness appears.",
+    "sources": [
+      {
+        "sourceName": "MedlinePlus (NIH NLM)",
+        "title": "Ciprofloxacin — Drug Information",
+        "url": "https://medlineplus.gov/druginfo/meds/a688016.html"
+      },
+      {
+        "sourceName": "DailyMed (NIH NLM)",
+        "title": "Ciprofloxacin Official Drug Label",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=348e810c-e572-f3d2-e063-6394a90a0855"
+      }
+    ]
+  },
+  {
+    "id": "metronidazole",
+    "canonicalName": "Metronidazole",
+    "aliases": ["metronidazole", "flagyl", "metrogyl"],
+    "medicineUsage": "An antimicrobial medication generally used to treat anaerobic bacterial and certain parasitic infections.",
+    "foodRelationGuidance": "Typically taken WITH food or milk if stomach upset or metallic taste occurs, unless extended-release fasting instructions apply.",
+    "recommendedFoods": [
+      "Small balanced meals help reduce nausea."
+    ],
+    "avoidFoodsDrinksSupplements": [
+      "STRICTLY AVOID alcohol and propylene-glycol-containing products during treatment and for at least 3 days (72 hours) after finishing—can trigger severe nausea, vomiting, flushing, headache, and rapid heart rate.",
+      "Can strongly interact with warfarin, lithium, and disulfiram."
+    ],
+    "commonSideEffects": ["Metallic taste in mouth", "Nausea", "Headache", "Darkened urine (harmless pigment effect)"],
+    "seriousWarningsAndEmergencySigns": [
+      "Seek urgent medical care for numbness/tingling in hands or feet, unsteady walking, slurred speech, confusion, seizures, or allergic reactions."
+    ],
+    "precautions": [
+      "Inform your prescriber about liver impairment, neurological conditions, pregnancy/breastfeeding, or Cockayne syndrome."
+    ],
+    "requiresClinicalAdviceFor": ["Strict alcohol avoidance", "Liver function", "Neurological symptoms", "Concurrent warfarin or lithium"],
+    "quickSummary": "Metronidazole treats anaerobic bacterial or parasitic infections and can be taken with food to reduce stomach irritation. Strictly avoid all alcohol during therapy and for 72 hours afterward, and report numbness or coordination problems immediately.",
+    "sources": [
+      {
+        "sourceName": "MedlinePlus (NIH NLM)",
+        "title": "Metronidazole — Drug Information",
+        "url": "https://medlineplus.gov/druginfo/meds/a689011.html"
+      },
+      {
+        "sourceName": "DailyMed (NIH NLM)",
+        "title": "Metronidazole Official Drug Label",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=60689b96-cb58-925a-e053-2a91aa0a32a3"
+      }
+    ]
+  },
+  {
+    "id": "losartan",
+    "canonicalName": "Losartan",
+    "aliases": ["losartan", "losacar", "cozaar", "repace"],
+    "medicineUsage": "An angiotensin II receptor blocker (ARB) generally used to lower blood pressure and protect blood vessels and kidneys.",
+    "foodRelationGuidance": "May be taken with or without food once daily as prescribed.",
+    "recommendedFoods": [
+      "Maintain a consistent sodium-moderate diet as advised by your doctor."
+    ],
+    "avoidFoodsDrinksSupplements": [
+      "Avoid potassium supplements or potassium salt substitutes unless approved by your doctor.",
+      "Limit alcohol and check with your pharmacist before taking NSAID painkillers (ibuprofen/naproxen) or lithium."
+    ],
+    "commonSideEffects": ["Dizziness when standing", "Mild fatigue", "Nasal congestion"],
+    "seriousWarningsAndEmergencySigns": [
+      "DO NOT USE DURING PREGNANCY: stop and contact your doctor immediately if pregnant due to fetal harm.",
+      "Seek emergency care for swelling of lips/tongue/throat, fainting, chest pain, or marked drop in urination."
+    ],
+    "precautions": [
+      "Stand up slowly to avoid lightheadedness.",
+      "Requires kidney function and potassium monitoring under physician guidance."
+    ],
+    "requiresClinicalAdviceFor": ["Pregnancy warning", "Kidney or liver impairment", "Potassium supplements", "NSAID painkillers"],
+    "quickSummary": "Losartan helps relax blood vessels to control blood pressure and can be taken with or without food. Do not take during pregnancy or alongside potassium salt substitutes without medical approval, and seek emergency care for facial swelling or fainting.",
+    "sources": [
+      {
+        "sourceName": "MedlinePlus (NIH NLM)",
+        "title": "Losartan — Drug Information",
+        "url": "https://medlineplus.gov/druginfo/meds/a695008.html"
+      },
+      {
+        "sourceName": "DailyMed (NIH NLM)",
+        "title": "Losartan Official Drug Label",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=24ee299f-4466-45d4-9013-17791e1998bb"
+      }
+    ]
+  },
+  {
+    "id": "amlodipine",
+    "canonicalName": "Amlodipine",
+    "aliases": ["amlodipine", "amlong", "amlokind", "norvasc", "stamlo"],
+    "medicineUsage": "A calcium channel blocker generally used to relax blood vessels, lower blood pressure, and prevent chest discomfort (angina).",
+    "foodRelationGuidance": "May be taken with or without food at the same time each day.",
+    "recommendedFoods": [],
+    "avoidFoodsDrinksSupplements": [
+      "Avoid excessive alcohol (may intensify blood pressure drops and dizziness).",
+      "Check before taking simvastatin (>20mg), strong CYP3A4 inhibitors, or large amounts of grapefruit if sensitive."
+    ],
+    "commonSideEffects": ["Ankle or foot swelling (edema)", "Flushing or warmth", "Mild dizziness or headache", "Palpitations"],
+    "seriousWarningsAndEmergencySigns": [
+      "Seek urgent medical care for worsening chest pain, severe fainting/dizziness, or allergic swelling of the face or throat."
+    ],
+    "precautions": [
+      "Inform your doctor if you have severe aortic stenosis, low blood pressure, or liver disease."
+    ],
+    "requiresClinicalAdviceFor": ["Liver function", "Heart/valve history", "Pregnancy or breastfeeding", "Concurrent simvastatin or blood pressure agents"],
+    "quickSummary": "Amlodipine relaxes blood vessels to control blood pressure and may be taken with or without food. Watch for ankle swelling or lightheadedness and seek immediate care for fainting or worsening chest pain.",
+    "sources": [
+      {
+        "sourceName": "MedlinePlus (NIH NLM)",
+        "title": "Amlodipine — Drug Information",
+        "url": "https://medlineplus.gov/druginfo/meds/a692044.html"
+      },
+      {
+        "sourceName": "DailyMed (NIH NLM)",
+        "title": "Amlodipine Official Drug Label",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=043c4742-081d-4bc4-bf27-dad92bb2dfbc"
+      }
+    ]
+  },
+  {
+    "id": "aspirin",
+    "canonicalName": "Aspirin",
+    "aliases": ["aspirin", "ecosprin", "loprin", "disprin"],
+    "medicineUsage": "A salicylate/antiplatelet agent generally used at low prescribed doses for cardiovascular clot prevention or at higher doses for pain/fever under medical care.",
+    "foodRelationGuidance": "Take WITH food or a full glass of water to reduce stomach irritation; swallow enteric-coated tablets whole.",
+    "recommendedFoods": [
+      "Take after a small snack or meal unless specifically advised otherwise."
+    ],
+    "avoidFoodsDrinksSupplements": [
+      "Avoid alcohol, ibuprofen/naproxen (NSAIDs), ginkgo/garlic/high-dose fish oil supplements without checking, due to elevated bleeding risk.",
+      "Do not give to children/teenagers recovering from viral fever due to Reye's syndrome risk."
+    ],
+    "commonSideEffects": ["Heartburn", "Stomach upset", "Easy bruising"],
+    "seriousWarningsAndEmergencySigns": [
+      "Seek emergency care for black tarry stools, coughing or vomiting blood, ringing in ears, severe wheezing (especially in asthma), or allergic swelling."
+    ],
+    "precautions": [
+      "Disclose stomach ulcer history, bleeding disorders, kidney/liver impairment, asthma, or upcoming dental/surgical procedures.",
+      "Do not change or stop prescribed antiplatelet dosing without speaking to your cardiologist/physician."
+    ],
+    "requiresClinicalAdviceFor": ["Bleeding or ulcer risk", "Upcoming surgery or dental work", "Asthma/NSAID allergy", "Concurrent blood thinners or NSAIDs"],
+    "quickSummary": "Aspirin helps prevent unwanted blood clots or relieve mild pain and should generally be taken with food or water. Avoid alcohol and interacting painkillers, and seek emergency care for black stools, unusual bleeding, or breathing trouble.",
+    "sources": [
+      {
+        "sourceName": "MedlinePlus (NIH NLM)",
+        "title": "Aspirin — Drug Information",
+        "url": "https://medlineplus.gov/druginfo/meds/a682878.html"
+      },
+      {
+        "sourceName": "DailyMed (NIH NLM)",
+        "title": "Aspirin Official Drug Label",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0c8a755a-089f-477f-97e9-0dd6fdfbe99d"
+      }
+    ]
+  }
+]
