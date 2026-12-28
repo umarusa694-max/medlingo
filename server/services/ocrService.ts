@@ -1,5 +1,7 @@
 import { createWorker } from 'tesseract.js';
 import sharp from 'sharp';
+import fs from 'fs';
+import path from 'path';
 
 export interface OCRResult {
   text: string;
@@ -124,7 +126,18 @@ export class OCRService {
 
     let worker: any = null;
     try {
-      worker = await createWorker('eng');
+      const localTrainedData = path.join(process.cwd(), 'eng.traineddata');
+      const workerOptions: Record<string, any> = {};
+      if (process.env.VERCEL) {
+        workerOptions.cachePath = '/tmp';
+      }
+      if (fs.existsSync(localTrainedData)) {
+        workerOptions.langPath = process.cwd();
+        workerOptions.gzip = false;
+      }
+      worker = Object.keys(workerOptions).length > 0
+        ? await createWorker('eng', 1, workerOptions)
+        : await createWorker('eng');
       await worker.setParameters({
         tessedit_char_whitelist: '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ.,:-/()&%+#\'*[]~° \n\t',
         preserve_interword_spaces: '1',

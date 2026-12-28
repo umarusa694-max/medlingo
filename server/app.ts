@@ -135,7 +135,17 @@ export function createApp(options?: CreateAppOptions) {
     .split(',')
     .map((o) => o.trim())
     .filter(Boolean);
-  const trustedOrigins = new Set(allowedOrigins.length > 0 ? allowedOrigins : defaultOrigins);
+  const vercelOrigins = [
+    process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '',
+    process.env.VERCEL_BRANCH_URL ? `https://${process.env.VERCEL_BRANCH_URL}` : '',
+    process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : '',
+  ].filter(Boolean);
+  const trustedOrigins = new Set([
+    ...(allowedOrigins.length > 0 ? allowedOrigins : defaultOrigins),
+    ...vercelOrigins,
+  ]);
 
   const generalApiLimiter = createRateLimiter(
     120,

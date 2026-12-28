@@ -16,7 +16,13 @@ export class CryptoService {
       return;
     }
 
-    const dir = keyFileDir || path.resolve(process.cwd(), 'server/data');
+    const isVercel = Boolean(process.env.VERCEL);
+    const dir = keyFileDir || (isVercel ? '/tmp' : path.resolve(process.cwd(), 'server/data'));
+    if (isVercel && !keyFileDir) {
+      console.warn(
+        '[CryptoService] DB_ENCRYPTION_KEY is not set on Vercel; using ephemeral /tmp/.db.key. Set DB_ENCRYPTION_KEY in Vercel Environment Variables.'
+      );
+    }
     if (!fs.existsSync(dir)) {
       fs.mkdirSync(dir, { recursive: true });
     }
