@@ -23,7 +23,7 @@ import {
   RepositoryHttpError,
 } from './services/prescriptionRepository.js';
 import { UnderstandingCheckService } from './services/understandingCheckService.js';
-import { createAuthMiddleware, isFirebaseAdminConfigured, TokenVerifierFn } from './middleware/auth.js';
+import { createAuthMiddleware, isFirebaseAdminConfigured, getFirebaseAdminInitStatus, TokenVerifierFn } from './middleware/auth.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -233,6 +233,7 @@ export function createApp(options?: CreateAppOptions) {
       },
       auth: {
         firebaseAdminConfigured: isFirebaseAdminConfigured(),
+        status: getFirebaseAdminInitStatus(),
       },
     });
   });

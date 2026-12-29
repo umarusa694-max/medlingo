@@ -29,6 +29,36 @@ declare global {
 
 let cachedAdminApp: App | null = null;
 let adminInitChecked = false;
+let lastAdminInitStatus = 'NOT_CHECKED';
+
+function parseServiceAccountJson(raw: string): any {
+  let cleaned = raw.trim();
+  if (
+    (cleaned.startsWith('"') && cleaned.endsWith('"')) ||
+    (cleaned.startsWith("'") && cleaned.endsWith("'"))
+  ) {
+    cleaned = cleaned.slice(1, -1).trim();
+  }
+  let parsed: any;
+  try {
+    parsed = JSON.parse(cleaned);
+  } catch {
+    const collapsed = cleaned.replace(/\r\n/g, '\\n').replace(/\n/g, '\\n').replace(/\r/g, '');
+    parsed = JSON.parse(collapsed);
+  }
+  if (typeof parsed === 'string') {
+    parsed = JSON.parse(parsed);
+  }
+  if (parsed && typeof parsed.private_key === 'string') {
+    parsed.private_key = parsed.private_key.replace(/\\n/g, '\n');
+  }
+  return parsed;
+}
+
+export function getFirebaseAdminInitStatus(): string {
+  if (cachedAdminApp || getApps().length > 0) return 'OK';
+  return lastAdminInitStatus;
+}
 
 export function getFirebaseAdminApp(): App | null {
   if (cachedAdminApp) return cachedAdminApp;
@@ -61,12 +91,26 @@ export function getFirebaseAdminApp(): App | null {
 
     const serviceAccountJson = (process.env.FIREBASE_SERVICE_ACCOUNT_JSON || '').trim();
     if (serviceAccountJson) {
-      const parsed = JSON.parse(serviceAccountJson);
-      cachedAdminApp = initializeApp({
-        credential: cert(parsed),
-      });
-      console.log('[FirebaseAdmin] Initialized from FIREBASE_SERVICE_ACCOUNT_JSON.');
-      return cachedAdminApp;
+      let parsed: any;
+      try {
+        parsed = parseServiceAccountJson(serviceAccountJson);
+      } catch (parseErr: any) {
+        lastAdminInitStatus = 'JSON_PARSE_ERROR';
+        console.warn('[FirebaseAdmin] Failed to parse FIREBASE_SERVICE_ACCOUNT_JSON:', parseErr?.message || parseErr);
+        return null;
+      }
+      try {
+        cachedAdminApp = initializeApp({
+          credential: cert(parsed),
+        });
+        lastAdminInitStatus = 'OK';
+        console.log('[FirebaseAdmin] Initialized from FIREBASE_SERVICE_ACCOUNT_JSON.');
+        return cachedAdminApp;
+      } catch (certErr: any) {
+        lastAdminInitStatus = 'CERT_INIT_ERROR';
+        console.warn('[FirebaseAdmin] cert() init failed:', certErr?.message || certErr);
+        return null;
+      }
     }
 
     const projectId = (process.env.FIREBASE_PROJECT_ID || '').trim();
@@ -81,10 +125,13 @@ export function getFirebaseAdminApp(): App | null {
           privateKey,
         }),
       });
+      lastAdminInitStatus = 'OK';
       console.log('[FirebaseAdmin] Initialized from environment credentials.');
       return cachedAdminApp;
     }
+    lastAdminInitStatus = serviceAccountPath ? 'FILE_NOT_FOUND' : 'MISSING_ENV';
   } catch (err: any) {
+    lastAdminInitStatus = 'CERT_INIT_ERROR';
     console.warn('[FirebaseAdmin] Initialization warning:', err?.message || err);
   }
 
