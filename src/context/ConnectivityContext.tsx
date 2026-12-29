@@ -33,17 +33,31 @@ export const ConnectivityProvider: React.FC<{ children: ReactNode }> = ({ childr
     }
 
     setStatus((prev) => (prev === 'offline' ? 'reconnecting' : prev));
-    try {
+    const pingHealth = async (timeoutMs: number): Promise<boolean> => {
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 4000);
-      const res = await fetch(`/api/health?_ts=${Date.now()}`, {
-        method: 'GET',
-        cache: 'no-store',
-        signal: controller.signal,
-      });
-      clearTimeout(timer);
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(`/api/health?_ts=${Date.now()}`, {
+          method: 'GET',
+          cache: 'no-store',
+          signal: controller.signal,
+        });
+        return res.ok;
+      } finally {
+        clearTimeout(timer);
+      }
+    };
 
-      if (res.ok) {
+    try {
+      // Allow enough time for serverless cold starts and retry once before marking offline
+      let reachable = false;
+      try {
+        reachable = await pingHealth(12000);
+      } catch {
+        reachable = await pingHealth(12000).catch(() => false);
+      }
+
+      if (reachable) {
         setStatus('online');
         setLastOnlineCheck(new Date().toISOString());
         return true;
