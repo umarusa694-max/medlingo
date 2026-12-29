@@ -43,8 +43,14 @@ function parseServiceAccountJson(raw: string): any {
   try {
     parsed = JSON.parse(cleaned);
   } catch {
-    const collapsed = cleaned.replace(/\r\n/g, '\\n').replace(/\n/g, '\\n').replace(/\r/g, '');
-    parsed = JSON.parse(collapsed);
+    try {
+      const collapsed = cleaned.replace(/\r\n/g, '\\n').replace(/\n/g, '\\n').replace(/\r/g, '');
+      parsed = JSON.parse(collapsed);
+    } catch {
+      // Support Base64-encoded service account JSON (safe from env-var quote/newline escaping)
+      const decoded = Buffer.from(cleaned, 'base64').toString('utf8').trim();
+      parsed = JSON.parse(decoded);
+    }
   }
   if (typeof parsed === 'string') {
     parsed = JSON.parse(parsed);
