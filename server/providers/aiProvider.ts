@@ -227,12 +227,14 @@ export class AIProviderOrchestrator {
         return result;
       } catch (err: any) {
         const status = err instanceof ProviderHttpError ? err.status : 0;
-        const isAbort = err?.name === 'AbortError' || err?.name === 'TimeoutError' || /timeout|aborted|fetch failed/i.test(String(err?.message || ''));
+        const isTimeout = err?.name === 'AbortError' || err?.name === 'TimeoutError' || /timeout|aborted/i.test(String(err?.message || ''));
+        const isAbort = isTimeout || /fetch failed/i.test(String(err?.message || ''));
         const transient = err instanceof ProviderHttpError ? err.transient : isAbort;
 
         console.warn(`[AIProvider] ${provider} (${model}) attempt ${attempt + 1} failed (${status || 'NET'}): ${String(err?.message || err).slice(0, 140)}`);
 
-        if (transient && attempt < MAX_TRANSIENT_RETRIES_PER_MODEL) {
+        // Never spend another full timeout retrying a stalled model; fail over immediately to next model/provider.
+        if (transient && !isTimeout && attempt < MAX_TRANSIENT_RETRIES_PER_MODEL) {
           const jitter = Math.floor(Math.random() * 250);
           const backoffMs = Math.min(2500, (err instanceof ProviderHttpError && err.retryAfterMs) ? err.retryAfterMs : 700 * Math.pow(2, attempt) + jitter);
           await this.sleep(backoffMs);

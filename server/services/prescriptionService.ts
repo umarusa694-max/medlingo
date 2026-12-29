@@ -62,15 +62,27 @@ export class PrescriptionService {
       mimetype.startsWith('image/') || 
       /\.(jpe?g|png|webp|bmp|tiff)$/i.test(originalName)
     ) {
-      console.log(`[PrescriptionService] Running OCR on image: ${originalName} (${(buffer.length / 1024).toFixed(1)} KB)`);
-      try {
-        const ocrResult = await ocrService.recognizeImage(buffer);
-        extractedText = ocrResult.text;
-        confidence = ocrResult.confidence;
-      } catch (ocrErr) {
-        console.warn('[PrescriptionService] Tesseract OCR pre-scan failed, will rely on AI Multimodal Vision directly:', ocrErr);
+      const isVercel = Boolean(process.env.VERCEL);
+      const aiStatus = aiProvider.getStatus();
+      const hasVisionAi = aiStatus.geminiConfigured || aiStatus.openrouterConfigured;
+
+      if (isVercel && hasVisionAi) {
+        // On Vercel serverless CPUs, Tesseract WASM multi-pass OCR can exceed lambda timeouts.
+        // Route directly to Multimodal AI Vision for faster, more accurate handwriting & printed analysis.
+        console.log(`[PrescriptionService] Vercel fast-path: routing image directly to AI Vision (${(buffer.length / 1024).toFixed(1)} KB)`);
         extractedText = '';
         confidence = 0;
+      } else {
+        console.log(`[PrescriptionService] Running OCR on image: ${originalName} (${(buffer.length / 1024).toFixed(1)} KB)`);
+        try {
+          const ocrResult = await ocrService.recognizeImage(buffer);
+          extractedText = ocrResult.text;
+          confidence = ocrResult.confidence;
+        } catch (ocrErr) {
+          console.warn('[PrescriptionService] Tesseract OCR pre-scan failed, will rely on AI Multimodal Vision directly:', ocrErr);
+          extractedText = '';
+          confidence = 0;
+        }
       }
       const prepared = await ocrService.prepareVisionImage(buffer, mimetype);
       visionBuffer = prepared.buffer;
@@ -103,8 +115,10 @@ export class PrescriptionService {
     analysis.verificationStatus = 'pending_verification';
 
     // D. Enrich non-uncertain medicines with verified-reference general education (never auto-verified)
+    // On Vercel serverless, use instant curated verified references during initial scan to avoid hitting timeout limits.
     analysis = await medicationEducationService.enrichPrescriptionAnalysis(analysis, {
       languageCode: 'en',
+      allowExternalNetwork: !Boolean(process.env.VERCEL),
     });
 
     // E. Persist encrypted record & encrypted original document to SQLite

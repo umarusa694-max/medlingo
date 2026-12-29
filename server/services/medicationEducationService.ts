@@ -249,97 +249,100 @@ export class MedicationEducationService {
     const sources: MedicationSourceReference[] = [];
     const snippets: string[] = [];
 
-    // 1. MedlinePlus Connect by normalized drug name
-    try {
+    // Query MedlinePlus, OpenFDA, and DailyMed in parallel to cut latency ~3x
+    const mlPromise = (async () => {
       const mlRes = await fetch(
         `https://connect.medlineplus.gov/service?mainSearchCriteria.v.cs=2.16.840.1.113883.6.88&mainSearchCriteria.v.dn=${encodeURIComponent(drugQuery)}&knowledgeResponseType=application/json`,
         { signal: AbortSignal.timeout(4000) }
       );
-      if (mlRes.ok) {
-        const mj: any = await mlRes.json();
-        const entry = mj?.feed?.entry?.[0];
-        const href = entry?.link?.[0]?.href;
-        if (href && isTrustedReferenceUrl(href)) {
-          const cleanUrl = href.split('?')[0];
-          sources.push({
-            sourceName: 'MedlinePlus (NIH NLM)',
-            title: entry?.title?._value || `${drugQuery} — MedlinePlus`,
-            url: cleanUrl,
-            retrievedAt: today,
-          });
-        }
+      if (!mlRes.ok) return null;
+      const mj: any = await mlRes.json();
+      const entry = mj?.feed?.entry?.[0];
+      const href = entry?.link?.[0]?.href;
+      if (href && isTrustedReferenceUrl(href)) {
+        return {
+          sourceName: 'MedlinePlus (NIH NLM)',
+          title: entry?.title?._value || `${drugQuery} — MedlinePlus`,
+          url: href.split('?')[0],
+          retrievedAt: today,
+        } as MedicationSourceReference;
       }
-    } catch {
-      // Non-fatal; proceed to DailyMed / OpenFDA
-    }
+      return null;
+    })();
 
-    // 2. OpenFDA Drug Label API (official FDA / DailyMed SPL structured sections)
-    let fdaSetId: string | null = null;
-    try {
+    const fdaPromise = (async () => {
       const q = `openfda.generic_name:"${drugQuery}"+OR+openfda.brand_name:"${drugQuery}"`;
       const fdaRes = await fetch(
         `https://api.fda.gov/drug/label.json?search=${encodeURIComponent(q)}&limit=1`,
         { signal: AbortSignal.timeout(4500) }
       );
-      if (fdaRes.ok) {
-        const fj: any = await fdaRes.json();
-        const rec = fj?.results?.[0];
-        if (rec) {
-          if (typeof rec.set_id === 'string' && rec.set_id.trim()) {
-            fdaSetId = rec.set_id.trim();
-          }
-          const pick = (arr: any, label: string) => {
-            if (Array.isArray(arr) && arr[0]) {
-              snippets.push(`${label}: ${String(arr[0]).slice(0, 900)}`);
-            }
-          };
-          pick(rec.indications_and_usage, 'INDICATIONS_AND_USAGE');
-          pick(rec.dosage_and_administration, 'FOOD_AND_ADMINISTRATION');
-          pick(rec.adverse_reactions, 'ADVERSE_REACTIONS');
-          pick(rec.warnings_and_cautions || rec.boxed_warning || rec.warnings, 'WARNINGS');
-          pick(rec.drug_interactions, 'INTERACTIONS');
-          pick(rec.use_in_specific_populations, 'SPECIFIC_POPULATIONS');
+      if (!fdaRes.ok) return null;
+      const fj: any = await fdaRes.json();
+      const rec = fj?.results?.[0];
+      if (!rec) return null;
+      const localSnippets: string[] = [];
+      const pick = (arr: any, label: string) => {
+        if (Array.isArray(arr) && arr[0]) {
+          localSnippets.push(`${label}: ${String(arr[0]).slice(0, 900)}`);
         }
-      }
-    } catch {
-      // Non-fatal; fallback to DailyMed SPL list
-    }
+      };
+      pick(rec.indications_and_usage, 'INDICATIONS_AND_USAGE');
+      pick(rec.dosage_and_administration, 'FOOD_AND_ADMINISTRATION');
+      pick(rec.adverse_reactions, 'ADVERSE_REACTIONS');
+      pick(rec.warnings_and_cautions || rec.boxed_warning || rec.warnings, 'WARNINGS');
+      pick(rec.drug_interactions, 'INTERACTIONS');
+      pick(rec.use_in_specific_populations, 'SPECIFIC_POPULATIONS');
+      return {
+        fdaSetId: typeof rec.set_id === 'string' && rec.set_id.trim() ? rec.set_id.trim() : null,
+        snippets: localSnippets,
+      };
+    })();
 
-    // 3. DailyMed SPL reference URL verification
-    try {
+    const dmPromise = (async () => {
       const dmRes = await fetch(
         `https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=${encodeURIComponent(drugQuery)}&pagesize=1`,
         { signal: AbortSignal.timeout(4000) }
       );
-      if (dmRes.ok) {
-        const dj: any = await dmRes.json();
-        const row = dj?.data?.[0];
-        const setid = row?.setid || fdaSetId;
-        if (setid) {
-          sources.push({
-            sourceName: 'DailyMed (NIH NLM)',
-            title: row?.title ? String(row.title).slice(0, 90) : `${drugQuery} — Official Drug Label`,
-            url: `https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=${encodeURIComponent(setid)}`,
-            retrievedAt: today,
-          });
-        }
-      } else if (fdaSetId) {
-        sources.push({
-          sourceName: 'DailyMed (NIH NLM)',
-          title: `${drugQuery} — Official Drug Label`,
-          url: `https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=${encodeURIComponent(fdaSetId)}`,
-          retrievedAt: today,
-        });
-      }
-    } catch {
-      if (fdaSetId) {
-        sources.push({
-          sourceName: 'DailyMed (NIH NLM)',
-          title: `${drugQuery} — Official Drug Label`,
-          url: `https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=${encodeURIComponent(fdaSetId)}`,
-          retrievedAt: today,
-        });
-      }
+      if (!dmRes.ok) return null;
+      const dj: any = await dmRes.json();
+      const row = dj?.data?.[0];
+      if (!row?.setid) return null;
+      return {
+        setid: String(row.setid),
+        title: row?.title ? String(row.title).slice(0, 90) : `${drugQuery} — Official Drug Label`,
+      };
+    })();
+
+    const [mlSettled, fdaSettled, dmSettled] = await Promise.allSettled([
+      mlPromise,
+      fdaPromise,
+      dmPromise,
+    ]);
+
+    if (mlSettled.status === 'fulfilled' && mlSettled.value) {
+      sources.push(mlSettled.value);
+    }
+
+    let fdaSetId: string | null = null;
+    if (fdaSettled.status === 'fulfilled' && fdaSettled.value) {
+      fdaSetId = fdaSettled.value.fdaSetId;
+      snippets.push(...fdaSettled.value.snippets);
+    }
+
+    if (dmSettled.status === 'fulfilled' && dmSettled.value) {
+      sources.push({
+        sourceName: 'DailyMed (NIH NLM)',
+        title: dmSettled.value.title,
+        url: `https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=${encodeURIComponent(dmSettled.value.setid)}`,
+        retrievedAt: today,
+      });
+    } else if (fdaSetId) {
+      sources.push({
+        sourceName: 'DailyMed (NIH NLM)',
+        title: `${drugQuery} — Official Drug Label`,
+        url: `https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=${encodeURIComponent(fdaSetId)}`,
+        retrievedAt: today,
+      });
     }
 
     if (sources.length === 0 || snippets.length === 0) {
