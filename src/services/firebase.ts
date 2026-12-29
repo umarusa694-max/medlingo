@@ -14,13 +14,33 @@ import {
   User
 } from 'firebase/auth';
 
+const envProjectId = (import.meta.env.VITE_FIREBASE_PROJECT_ID || '').trim();
+const isRetiredProject =
+  envProjectId === 'medlingo-ai' ||
+  envProjectId === 'delta-yew-l7k72' ||
+  envProjectId === 'medlingo-52b0b';
+
+// Public Firebase Web App config for active project (medlingo-1437f).
+// Private Firebase Admin credentials remain strictly server-side via environment variables.
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || '',
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || '',
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || '',
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || '',
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || '',
-  appId: import.meta.env.VITE_FIREBASE_APP_ID || '',
+  apiKey: !isRetiredProject && import.meta.env.VITE_FIREBASE_API_KEY
+    ? import.meta.env.VITE_FIREBASE_API_KEY
+    : 'AIzaSyBCyeYwXQ5lWMV5cGeEhbFz6PN9Gj9Wuno',
+  authDomain: !isRetiredProject && import.meta.env.VITE_FIREBASE_AUTH_DOMAIN
+    ? import.meta.env.VITE_FIREBASE_AUTH_DOMAIN
+    : 'medlingo-1437f.firebaseapp.com',
+  projectId: !isRetiredProject && envProjectId
+    ? envProjectId
+    : 'medlingo-1437f',
+  storageBucket: !isRetiredProject && import.meta.env.VITE_FIREBASE_STORAGE_BUCKET
+    ? import.meta.env.VITE_FIREBASE_STORAGE_BUCKET
+    : 'medlingo-1437f.firebasestorage.app',
+  messagingSenderId: !isRetiredProject && import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID
+    ? import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID
+    : '68428924338',
+  appId: !isRetiredProject && import.meta.env.VITE_FIREBASE_APP_ID
+    ? import.meta.env.VITE_FIREBASE_APP_ID
+    : '1:68428924338:web:7bce295de66669feba90ab',
 };
 
 export const isFirebaseConfigured = Boolean(
